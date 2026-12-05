@@ -17,7 +17,11 @@
       </div>
       <div class="sb-link" data-target="page-schedule">
         <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3V7M16 3V7M4 10H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        Schedule
+        Cours collectifs
+      </div>
+      <div class="sb-link" data-target="page-pilates">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3V7M16 3V7M4 10H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        Cours pilates
       </div>
       <div class="sb-link" data-target="page-store">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 8L5.5 4H18.5L20 8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 8H20V19C20 19.6 19.6 20 19 20H5C4.4 20 4 19.6 4 19V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12C9 13.7 10.3 15 12 15C13.7 15 15 13.7 15 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -57,7 +61,7 @@
     </div>
     <div class="mt-item" data-action="goTo" data-arg="page-schedule" onclick="__page.__run(event)">
       <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3V7M16 3V7M4 10H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-      <span>Schedule</span>
+      <span>Collectifs</span>
     </div>
 
     <div class="mt-center" data-action="toggleMoreMenu" onclick="__page.__run(event)">
@@ -74,6 +78,10 @@
     </div>
 
     <div class="mt-more-panel" id="mtMorePanel">
+      <div class="mt-more-item" data-action="goTo" data-arg="page-pilates" onclick="__page.__run(event)">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3V7M16 3V7M4 10H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        Cours pilates
+      </div>
       <div class="mt-more-item" data-action="goTo" data-arg="page-plans" onclick="__page.__run(event)">
         <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.7"/></svg>
         Plans
@@ -376,38 +384,15 @@
       </div>
 
       <div class="page" id="page-schedule">
-        <div class="section-title">CLASS SCHEDULE</div>
+        <div class="section-title" id="schedTitle">COURS COLLECTIFS</div>
         <div class="day-pills" id="dayPills"></div>
         <div class="category-chips" id="categoryFilters">
           <div class="chip active" data-category="all">All</div>
         </div>
 
-        <div class="plans-tabs" id="scheduleTabs">
-          <button type="button" class="plans-tab is-active" data-sched-tab="collectifs">Cours collectifs</button>
-          <button type="button" class="plans-tab" data-sched-tab="pilates">Cours pilates</button>
+        <div class="class-grid" id="scheduleClassGrid">
+          <div class="class-card"><div class="class-info">Loading…</div></div>
         </div>
-
-        <div class="plans-panel is-active" id="sched-panel-collectifs">
-          <div class="class-grid" id="scheduleClassGrid" data-group="collectifs">
-            <div class="class-card"><div class="class-info">Loading…</div></div>
-          </div>
-        </div>
-
-        <div class="plans-panel" id="sched-panel-pilates">
-          <div class="class-grid" id="schedulePilatesGrid" data-group="pilates">
-            <div class="class-card"><div class="class-info">Loading…</div></div>
-          </div>
-        </div>
-        <script>
-        document.getElementById('scheduleTabs').addEventListener('click',function(e){
-          var b=e.target.closest('[data-sched-tab]'); if(!b) return;
-          var t=b.dataset.schedTab;
-          document.querySelectorAll('#scheduleTabs .plans-tab').forEach(function(x){x.classList.toggle('is-active',x===b);});
-          ['collectifs','pilates'].forEach(function(k){
-            document.getElementById('sched-panel-'+k).classList.toggle('is-active',k===t);
-          });
-        });
-        </script>
       </div>
 
       <div class="page" id="page-plans">

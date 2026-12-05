@@ -38,11 +38,6 @@ html{scroll-behavior:smooth}
 .page-root .nav__burger{display:none;background:none;border:0;color:var(--white);cursor:pointer}
 .page-root .nav__burger-icon span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0}
 .page-root #mobile-menu{background:rgba(14,13,10,.96)}
-.page-root .lang{position:relative}
-.page-root .lang__btn{display:flex;align-items:center;gap:6px;background:rgba(14,13,10,.35);border:1px solid rgba(246,241,228,.3);color:var(--white);border-radius:999px;padding:8px 12px;cursor:pointer;font:600 .85rem var(--body)}
-.page-root .lang__menu{display:none;position:absolute;inset-inline-end:0;top:115%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:150px}
-.page-root .lang__menu button{display:flex;gap:8px;width:100%;text-align:start;background:none;border:0;color:var(--white);padding:9px 12px;cursor:pointer;font:inherit;border-radius:8px}
-.page-root .lang__menu button:hover{background:rgba(246,241,228,.08)}
 .page-root /* hero (centered,.page-root video behind) */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 0 96px;background:linear-gradient(135deg,#2a2210,#0e0d0a 65%)}
 .page-root .hero__bg,.page-root .hero__scrim{position:absolute;inset:0}
@@ -101,7 +96,7 @@ html{scroll-behavior:smooth}
 .page-root /* programs */
 .programs__grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .page-root .card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.page-root .card__media img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:linear-gradient(135deg,#2a2210,#171510)}
+.page-root .card__media img,.page-root .card__media video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:linear-gradient(135deg,#2a2210,#171510)}
 .page-root .card__body{padding:24px}
 .page-root .card__tag{display:inline-block;color:var(--gold-light);font-weight:600;font-size:.85rem;margin-bottom:8px}
 .page-root /* plans */
@@ -207,26 +202,15 @@ html{scroll-behavior:smooth}
       <img src="<?= BASE ?>/assets/logo.svg" alt="EOS" height="25" style="display:block;">
     </a>
     <div class="nav__links">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#programs" data-i18n="nav.programs">Programs</a>
-      <a href="#plans" data-i18n="nav.plans">Plans</a>
-      <a href="#locations" data-i18n="nav.locations">Locations</a>
-      <a href="#membership" data-i18n="nav.membership">Membership</a>
+      <a href="#about">À propos</a>
+      <a href="#programs">Programmes</a>
+      <a href="#plans">Forfaits</a>
+      <a href="#locations">Salles</a>
+      <a href="#membership">Adhésion</a>
     </div>
     <div class="nav__actions">
-      <div class="lang" id="lang-switch">
-        <button class="lang__btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
-          <span id="lang-flag">🇫🇷</span><span id="lang-code">FR</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="lang__menu" id="lang-menu">
-          <button type="button" data-lang="en"><span>🇬🇧</span>English</button>
-          <button type="button" data-lang="fr"><span>🇫🇷</span>Français</button>
-          <button type="button" data-lang="tn"><span>🇹🇳</span>تونسي</button>
-        </div>
-      </div>
-      <a href="<?= url('login') ?>" class="btn btn--ghost" data-i18n="nav.login">Log In</a>
-      <a href="<?= url('signup') ?>" class="btn btn--gold" data-i18n="nav.join">Join Now</a>
+      <a href="<?= url('login') ?>" class="btn btn--ghost">Connexion</a>
+      <a href="<?= url('signup') ?>" class="btn btn--gold">Rejoindre</a>
       <button class="nav__burger" id="nav-burger" aria-label="Menu">
         <span class="nav__burger-icon"><span></span><span></span><span></span></span>
       </button>
@@ -234,12 +218,12 @@ html{scroll-behavior:smooth}
   </div>
   <div id="mobile-menu" style="display:none;">
     <div class="wrap" style="display:flex; flex-direction:column; gap:2px; padding-top:16px;">
-      <a href="#about" data-i18n="nav.about" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">About</a>
-      <a href="#programs" data-i18n="nav.programs" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Programs</a>
-      <a href="#plans" data-i18n="nav.plans" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Plans</a>
-      <a href="#locations" data-i18n="nav.locations" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Locations</a>
-      <a href="#membership" data-i18n="nav.membership" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Membership</a>
-      <a href="<?= url('login') ?>" data-i18n="nav.login" style="padding:12px 0; border-top:1px solid var(--line); color:var(--white); font-weight:700;">Log In</a>
+      <a href="#about" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">À propos</a>
+      <a href="#programs" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Programmes</a>
+      <a href="#plans" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Forfaits</a>
+      <a href="#locations" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Salles</a>
+      <a href="#membership" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Adhésion</a>
+      <a href="<?= url('login') ?>" style="padding:12px 0; border-top:1px solid var(--line); color:var(--white); font-weight:700;">Connexion</a>
     </div>
   </div>
 </nav>
@@ -253,13 +237,13 @@ html{scroll-behavior:smooth}
   <div class="wrap hero__content">
     <div class="hero__eyebrow">
       <div class="barbell barbell--left"><div class="plate small"></div><div class="plate"></div></div>
-      <span class="eyebrow" data-i18n="hero.eyebrow">Strength · Pilates · Community</span>
+      <span class="eyebrow">Force · Pilates · Communauté</span>
     </div>
-    <h1 data-i18n="hero.title">Train like the<br>work actually <span>matters</span></h1>
-    <p class="lead" data-i18n="hero.lead" style="text-align:center;">Free weights, a reformer pilates studio, and group classes under one roof — with a front desk that actually remembers your name. Open early, open late, three floors near you.</p>
+    <h1>Entraîne-toi comme si<br>chaque effort <span>comptait</span></h1>
+    <p class="lead" style="text-align:center;">Poids libres, studio de pilates reformer et cours collectifs sous un même toit — avec un accueil qui se souvient de votre nom. Ouvert tôt, ouvert tard, trois étages près de chez vous.</p>
     <div class="hero__ctas">
-      <a href="<?= url('signup') ?>" class="btn btn--gold" data-i18n="nav.join">Join Now</a>
-      <a href="#locations" class="btn btn--ghost" data-t='{"en":"Location","fr":"Localisation","tn":"الموقع"}'>Localisation</a>
+      <a href="<?= url('signup') ?>" class="btn btn--gold">Rejoindre</a>
+      <a href="#locations" class="btn btn--ghost">Localisation</a>
     </div>
 </div>
 </div>
@@ -267,9 +251,9 @@ html{scroll-behavior:smooth}
 <div class="stats">
   <div class="wrap">
     <div class="stats__row" style="display:flex;justify-content:center;flex-wrap:wrap;gap:24px 64px;text-align:center;">
-      <div class="stat"><div class="stat__num">50+</div><div class="stat__label" data-i18n="stats.members">Active Members</div></div>
-      <div class="stat"><div class="stat__num">15+</div><div class="stat__label" data-t='{"en":"Classes per week","fr":"Cours par semaine","tn":"كورسات في الجمعة"}'>Cours par semaine</div></div>
-      <div class="stat"><div class="stat__num">8a–10p</div><div class="stat__label" data-i18n="stats.hours">Daily Hours</div></div>
+      <div class="stat"><div class="stat__num">50+</div><div class="stat__label">Membres actifs</div></div>
+      <div class="stat"><div class="stat__num">15+</div><div class="stat__label">Cours par semaine</div></div>
+      <div class="stat"><div class="stat__num">8a–10p</div><div class="stat__label">Horaires quotidiens</div></div>
     </div>
   </div>
 </div>
@@ -280,46 +264,46 @@ html{scroll-behavior:smooth}
       <img src="<?= BASE ?>/assets/gym/pilates-1.jpg" alt="Instructor coaching a member through a lift" />
       <div class="about__badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"/></svg>
-        <div><b data-i18n="about.badge.title">Est. 2025</b><span data-i18n="about.badge.sub">Locally owned, still coached</span></div>
+        <div><b>Depuis 2025</b><span>Propriété locale, toujours coachée</span></div>
       </div>
     </div>
     <div class="about__text">
-      <div class="eyebrow" data-i18n="about.eyebrow">About Us</div>
-      <h2 class="display" style="font-size:clamp(30px,4vw,44px); margin-top:12px;" data-i18n="about.title">A gym built by people who actually train here</h2>
-      <p data-i18n="about.p1">EOS started as a single strength floor and a stubborn belief that a gym should feel like it belongs to its members, not the other way around. A decade later that hasn't changed — the same coaches who designed the programming are still on the floor spotting sets and correcting form.</p>
-      <p data-i18n="about.p2">We built three things under one roof: a serious free-weight and machine floor, a reformer pilates studio led by instructors who watch every rep, and a class schedule people actually show up for. No matter which door you walk through, someone knows your name and your goals.</p>
+      <div class="eyebrow">À propos</div>
+      <h2 class="display" style="font-size:clamp(30px,4vw,44px); margin-top:12px;">Une salle construite par des gens qui s'entraînent vraiment ici</h2>
+      <p>EOS a commencé comme un seul plateau de musculation et une conviction tenace : une salle doit appartenir à ses membres, pas l'inverse. Dix ans plus tard, rien n'a changé — les mêmes coachs qui ont conçu les programmes sont toujours là à corriger vos mouvements.</p>
+      <p>Nous avons réuni trois espaces sous un même toit : un vrai plateau de poids libres et machines, un studio de pilates reformer où les instructeurs surveillent chaque répétition, et un planning de cours que les gens suivent vraiment. Peu importe la porte que vous franchissez, quelqu'un connaît votre nom et vos objectifs.</p>
       <div class="about__pillars">
         <div class="pillar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5M4 4l3 3M20 20l-3-3M2 8l2-2M22 16l-2 2M8 2l-2 2M16 22l2-2"/></svg>
-          <b data-i18n="about.pillar1.title">Strength Floor</b><span data-i18n="about.pillar1.desc">Free weights &amp; machines, zero waiting.</span>
+          <b>Plateau Musculation</b><span>Poids libres &amp; machines, zéro attente.</span>
         </div>
         <div class="pillar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
-          <b data-i18n="about.pillar2.title">Pilates Studio</b><span data-i18n="about.pillar2.desc">Reformer &amp; mat, small class sizes.</span>
+          <b>Studio Pilates</b><span>Reformer &amp; tapis, petits groupes.</span>
         </div>
         <div class="pillar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20v-4M16 20v-4"/></svg>
-          <b data-t='{"en":"Group Class Room","fr":"Salle de cours collectifs","tn":"قاعة الكورسات الجماعية"}'>Salle de cours collectifs</b><span data-t='{"en":"Dedicated room for group classes.","fr":"Une salle dédiée aux cours collectifs.","tn":"قاعة مخصصة للكورسات الجماعية."}'>Une salle dédiée aux cours collectifs.</span>
+          <b>Salle de cours collectifs</b><span>Une salle dédiée aux cours collectifs.</span>
         </div>
       </div>
     </div>
   </div>
 
   <div class="wrap" style="margin-top:64px; margin-bottom:12px;">
-    <div class="eyebrow" data-i18n="team.eyebrow">Meet The Team</div>
-    <h2 class="display" style="font-size:clamp(24px,3vw,32px); margin-top:12px;" data-i18n="team.title">Administration &amp; Coaches</h2>
+    <div class="eyebrow">L'équipe</div>
+    <h2 class="display" style="font-size:clamp(24px,3vw,32px); margin-top:12px;">Administration &amp; Coachs</h2>
   </div>
   <div class="about__team">
     <div class="team__grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,200px));justify-content:center;gap:24px;">
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/ameni.jpeg" alt="Ameni" /><b>Ameni</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/ameur.jpeg" alt="Ameur" /><b>Ameur</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/Mouhamed.jpeg" alt="Mouhamed" /><b>Mouhamed</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/fedi.jpeg" alt="Fedi" /><b>Fedi</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/nourane.jpeg" alt="Nourane" /><b>Nourane</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/rami.jpeg" alt="Rami" /><b>Rami</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/sourour.jpeg" alt="Sourour" /><b>Sourour</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/ranim.jpeg" alt="Ranim" /><b>Ranim</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img src="<?= BASE ?>/assets/team/samia.jpeg" alt="Samia" /><b>Samia</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/ameni.jpeg" alt="Ameni" /><b>Ameni</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/ameur.jpeg" alt="Ameur" /><b>Ameur</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/Mouhamed.jpeg" alt="Mouhamed" /><b>Mouhamed</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/fedi.jpeg" alt="Fedi" /><b>Fedi</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/nourane.jpeg" alt="Nourane" /><b>Nourane</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/rami.jpeg" alt="Rami" /><b>Rami</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/sourour.jpeg" alt="Sourour" /><b>Sourour</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/ranim.jpeg" alt="Ranim" /><b>Ranim</b><span>Coach</span></div>
+      <div class="team-card"><img src="<?= BASE ?>/assets/team/samia.jpeg" alt="Samia" /><b>Samia</b><span>Coach</span></div>
     </div>
   </div>
 </section>
@@ -327,33 +311,33 @@ html{scroll-behavior:smooth}
 <section class="programs" id="programs">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" data-i18n="programs.eyebrow">Programs</div>
-      <h2 data-i18n="programs.title">Train your way</h2>
-      <p data-i18n="programs.lead">Three floors, one membership. Move between them as your training changes.</p>
+      <div class="eyebrow">Programmes</div>
+      <h2>Entraîne-toi à ta façon</h2>
+      <p>Trois étages, un seul abonnement. Passez de l'un à l'autre selon votre entraînement.</p>
     </div>
     <div class="programs__grid">
       <div class="card">
-        <div class="card__media"><img src="<?= BASE ?>/assets/gym/pilates-2.jpg" alt="Strength training floor with free weights" /></div>
+        <div class="card__media"><video src="<?= BASE ?>/assets/1.mp4" aria-label="Strength training floor with free weights" autoplay muted loop playsinline preload="metadata"></video></div>
         <div class="card__body">
-          <div class="card__tag" data-i18n="programs.c1.tag">Strength</div>
-          <h3 data-i18n="programs.c1.title">Strength &amp; Conditioning</h3>
-          <p data-i18n="programs.c1.desc">A full floor of free weights, plate-loaded machines, and platforms for serious lifting — plus programming if you want it.</p>
+          <div class="card__tag">Force</div>
+          <h3>Musculation &amp; Préparation physique</h3>
+          <p>Un plateau complet de poids libres, machines guidées et plateformes pour lever sérieusement — avec programmation si vous le souhaitez.</p>
         </div>
       </div>
       <div class="card">
-        <div class="card__media"><img src="<?= BASE ?>/assets/gym/pilates-3.jpg" alt="Reformer pilates class in session" /></div>
+        <div class="card__media"><video src="<?= BASE ?>/assets/2.mp4" aria-label="Reformer pilates class in session" autoplay muted loop playsinline preload="metadata"></video></div>
         <div class="card__body">
-          <div class="card__tag" data-i18n="programs.c2.tag">Pilates</div>
-          <h3 data-i18n="programs.c2.title">Reformer &amp; Mat Pilates</h3>
-          <p data-i18n="programs.c2.desc">Small classes led by instructors who watch your form rep by rep — reformer, mat, and everything between.</p>
+          <div class="card__tag">Pilates</div>
+          <h3>Reformer &amp; Pilates Tapis</h3>
+          <p>Petits groupes encadrés par des instructeurs qui surveillent chaque mouvement — reformer, tapis, et tout le reste.</p>
         </div>
       </div>
       <div class="card">
-        <div class="card__media"><img src="<?= BASE ?>/assets/gym/pilates-4.jpg" alt="Group fitness class" /></div>
+        <div class="card__media"><video src="<?= BASE ?>/assets/3.mp4" aria-label="Group fitness class" autoplay muted loop playsinline preload="metadata"></video></div>
         <div class="card__body">
-          <div class="card__tag" data-i18n="programs.c3.tag">Group Classes</div>
-          <h3 data-i18n="programs.c3.title">HIIT, Cycle &amp; More</h3>
-          <p data-i18n="programs.c3.desc">15+ classes a week across every floor. Book your spot in the app before it fills up.</p>
+          <div class="card__tag">Cours collectifs</div>
+          <h3>HIIT, Cycle &amp; Plus</h3>
+          <p>Plus de 15 cours par semaine sur tous les étages. Réservez votre place sur l'app avant qu'elle ne soit complète.</p>
         </div>
       </div>
     </div>
@@ -363,50 +347,50 @@ html{scroll-behavior:smooth}
 <section class="plans" id="plans">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" data-i18n="plans.eyebrow">Plans</div>
-      <h2 data-i18n="plans.title">Pricing built to move you</h2>
-      <p data-i18n="plans.lead">Strength, pilates, or both — pick your track. </p>
+      <div class="eyebrow">Forfaits</div>
+      <h2>Des tarifs faits pour vous faire bouger</h2>
+      <p>Musculation, pilates, ou les deux — choisissez votre voie. Tarifs promo affichés quand disponibles.</p>
     </div>
     <div class="plans__tabs">
-      <button class="plans__tab is-active" data-tab="musc" data-action="switchPlan" data-arg="musc" onclick="__page.__run(event)" data-i18n="plans.tabMusc">Musculation</button>
-      <button class="plans__tab" data-tab="pilates" data-action="switchPlan" data-arg="pilates" onclick="__page.__run(event)" data-i18n="plans.tabPilates">Pilates</button>
+      <button class="plans__tab is-active" data-tab="musc" data-action="switchPlan" data-arg="musc" onclick="__page.__run(event)">Musculation</button>
+      <button class="plans__tab" data-tab="pilates" data-action="switchPlan" data-arg="pilates" onclick="__page.__run(event)">Pilates</button>
     </div>
 
     <div class="plans__panel is-active" id="panel-musc">
       <div class="price-grid">
         <div class="price-block">
-          <h3>Musculation + Classes</h3>
+          <h3>Musculation + Cours</h3>
           <table class="price-table">
-            <tr><td>1 Month</td><td>110 DT</td></tr>
-            <tr><td>2 Months</td><td>180 DT</td></tr>
-            <tr><td>3 Months</td><td>250 DT</td></tr>
-            <tr><td>6 Months</td><td>450 DT</td></tr>
-            <tr><td>12 Months</td><td>750 DT</td></tr>
+            <tr><td>1 mois</td><td>110 DT</td></tr>
+            <tr><td>2 mois</td><td>180 DT</td></tr>
+            <tr><td>3 mois</td><td>250 DT</td></tr>
+            <tr><td>6 mois</td><td>450 DT</td></tr>
+            <tr><td>12 mois</td><td>750 DT</td></tr>
           </table>
         </div>
         <div class="price-block">
-          <h3>Musculation + Classes + Pilates</h3>
+          <h3>Musculation + Cours + Pilates</h3>
           <table class="price-table">
-            <tr><td>1 Month + classes + 8 R</td><td>360 DT</td></tr>
-            <tr><td>2 Months + classes + 16 R</td><td>640 DT</td></tr>
-            <tr><td>3 Months + classes + 24 R</td><td>800 DT</td></tr>
-            <tr><td>6 Months + classes + 48 R</td><td>1530 DT</td></tr>
+            <tr><td>1 mois + cours + 8 R</td><td>360 DT</td></tr>
+            <tr><td>2 mois + cours + 16 R</td><td>640 DT</td></tr>
+            <tr><td>3 mois + cours + 24 R</td><td>800 DT</td></tr>
+            <tr><td>6 mois + cours + 48 R</td><td>1530 DT</td></tr>
           </table>
-          <p class="price-note">R = Reformer &nbsp; P = Privé (Cadillac, Wunda Chair, Barrel, Tower)</p>
+          <p class="price-note">R = Reformer   P = Privé (Cadillac, Wunda Chair, Barrel, Tower)</p>
         </div>
         <div class="price-block">
-          <h3>Private Coaching</h3>
+          <h3>Coaching privé</h3>
           <table class="price-table">
-            <tr><td>1 Session</td><td>30 DT</td></tr>
-            <tr><td>8 Sessions</td><td>200 DT</td></tr>
-            <tr><td>16 Sessions</td><td>320 DT</td></tr>
+            <tr><td>1 séance</td><td>30 DT</td></tr>
+            <tr><td>8 séances</td><td>200 DT</td></tr>
+            <tr><td>16 séances</td><td>320 DT</td></tr>
           </table>
         </div>
         <div class="price-block">
-          <h3>Musculation Per Session</h3>
+          <h3>Musculation à la séance</h3>
           <table class="price-table">
-            <tr><td>1 Session</td><td>10 DT</td></tr>
-            <tr><td>1 Class session</td><td>20 DT</td></tr>
+            <tr><td>1 séance</td><td>10 DT</td></tr>
+            <tr><td>1 séance de cours</td><td>20 DT</td></tr>
           </table>
         </div>
       </div>
@@ -417,56 +401,56 @@ html{scroll-behavior:smooth}
         <div class="price-block">
           <h3>Essentiel — Reformer</h3>
           <table class="price-table">
-            <tr><td>8 R · 30 days</td><td>260 DT</td></tr>
-            <tr><td>12 R · 45 days</td><td>360 DT</td></tr>
-            <tr><td>24 R · 90 days</td><td>550 DT</td></tr>
-            <tr><td>48 R · 180 days</td><td>1050 DT</td></tr>
+            <tr><td>8 R · 30 jours</td><td>260 DT</td></tr>
+            <tr><td>12 R · 45 jours</td><td>360 DT</td></tr>
+            <tr><td>24 R · 90 jours</td><td>550 DT</td></tr>
+            <tr><td>48 R · 180 jours</td><td>1050 DT</td></tr>
           </table>
         </div>
         <div class="price-block">
           <h3>Premium — Reformer + Privé</h3>
           <table class="price-table">
-            <tr><td>5R + 3P · 30 days</td><td>290 DT</td></tr>
-            <tr><td>7R + 5P · 45 days</td><td>420 DT</td></tr>
-            <tr><td>16R + 8P · 90 days</td><td>750 DT</td></tr>
-            <tr><td>38R + 10P · 180 days</td><td>1300 DT</td></tr>
+            <tr><td>5R + 3P · 30 jours</td><td>290 DT</td></tr>
+            <tr><td>7R + 5P · 45 jours</td><td>420 DT</td></tr>
+            <tr><td>16R + 8P · 90 jours</td><td>750 DT</td></tr>
+            <tr><td>38R + 10P · 180 jours</td><td>1300 DT</td></tr>
           </table>
-          <p class="price-note">R = Reformer &nbsp; P = Privé (Cadillac, Wunda Chair, Barrel, Tower)</p>
+          <p class="price-note">R = Reformer   P = Privé (Cadillac, Wunda Chair, Barrel, Tower)</p>
         </div>
         <div class="price-block">
           <h3>Intégral — Pilates + Musculation</h3>
           <table class="price-table">
-            <tr><td>1 Month · Musculation + 8 R</td><td>320 DT</td></tr>
-            <tr><td>3 Months · Musculation + 24 R</td><td>700 DT</td></tr>
-            <tr><td>6 Months · Musculation + 48 R</td><td>1350 DT</td></tr>
-            <tr><td>12 Months · Musculation + 100 R</td><td>2650 DT</td></tr>
+            <tr><td>1 mois · Musculation + 8 R</td><td>320 DT</td></tr>
+            <tr><td>3 mois · Musculation + 24 R</td><td>700 DT</td></tr>
+            <tr><td>6 mois · Musculation + 48 R</td><td>1350 DT</td></tr>
+            <tr><td>12 mois · Musculation + 100 R</td><td>2650 DT</td></tr>
           </table>
         </div>
         <div class="price-block">
-          <h3>Balance — Pilates + Classes</h3>
+          <h3>Balance — Pilates + Cours</h3>
           <table class="price-table">
-            <tr><td>1 Month · 8 R</td><td>300 DT</td></tr>
-            <tr><td>2 Months · 16 R</td><td>560 DT</td></tr>
-            <tr><td>3 Months · 24 R</td><td>670 DT</td></tr>
-            <tr><td>6 Months · 48 R</td><td>1290 DT</td></tr>
+            <tr><td>1 mois · 8 R</td><td>300 DT</td></tr>
+            <tr><td>2 mois · 16 R</td><td>560 DT</td></tr>
+            <tr><td>3 mois · 24 R</td><td>670 DT</td></tr>
+            <tr><td>6 mois · 48 R</td><td>1290 DT</td></tr>
           </table>
         </div>
         <div class="price-block">
-          <h3>Super Premium — Reformer + Privé + Classes</h3>
+          <h3>Super Premium — Reformer + Privé + Cours</h3>
           <table class="price-table">
-            <tr><td>5R + 3P + classes</td><td>340 DT</td></tr>
-            <tr><td>7R + 5P + classes</td><td>510 DT</td></tr>
-            <tr><td>16R + 8P + classes</td><td>870 DT</td></tr>
-            <tr><td>38R + 10P + classes</td><td>1520 DT</td></tr>
+            <tr><td>5R + 3P + cours</td><td>340 DT</td></tr>
+            <tr><td>7R + 5P + cours</td><td>510 DT</td></tr>
+            <tr><td>16R + 8P + cours</td><td>870 DT</td></tr>
+            <tr><td>38R + 10P + cours</td><td>1520 DT</td></tr>
           </table>
-          <p class="price-note">R = Reformer &nbsp; P = Privé (Cadillac, Wunda Chair, Barrel, Tower)</p>
+          <p class="price-note">R = Reformer   P = Privé (Cadillac, Wunda Chair, Barrel, Tower)</p>
         </div>
         <div class="price-block">
           <h3>Pack Privé</h3>
           <table class="price-table">
             <tr><td>Pilates Reformer</td><td>35 DT</td></tr>
-            <tr><td>Private session (any machine)</td><td>45 DT</td></tr>
-            <tr><td>8 Private sessions</td><td>340 DT</td></tr>
+            <tr><td>Séance privée (toute machine)</td><td>45 DT</td></tr>
+            <tr><td>8 séances privées</td><td>340 DT</td></tr>
           </table>
         </div>
       </div>
@@ -479,17 +463,17 @@ html{scroll-behavior:smooth}
   <div class="banner__scrim"></div>
   <div class="wrap banner__inner">
     <div class="barbell barbell--center"><div class="plate small"></div><div class="plate"></div><div class="plate small"></div></div>
-    <h2 data-i18n="banner.title" style="text-align: center;">A gym that knows your name</h2>
-    <p data-i18n="banner.text">Group classes, a members-only app, and a front desk that remembers your goals — not just your card number.</p>
+    <h2 style="text-align: center;">Une salle qui connaît votre nom</h2>
+    <p>Cours collectifs, application réservée aux membres, et un accueil qui se souvient de vos objectifs — pas seulement de votre numéro de carte.</p>
   </div>
 </div>
 
 <section class="locations" id="locations">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" data-i18n="locations.eyebrow">Location</div>
-      <h2 data-i18n="locations.title">Find us on the map</h2>
-      <p data-i18n="locations.lead">One floor, open early, open late. Drop in whenever training calls.</p>
+      <div class="eyebrow">Salle</div>
+      <h2>Trouvez-nous sur la carte</h2>
+      <p>Un seul étage, ouvert tôt, ouvert tard. Passez dès que l'entraînement vous appelle.</p>
     </div>
     <div class="loc__grid" style="grid-template-columns:1fr; max-width:840px; margin:0 auto;">
       <div class="loc">
@@ -499,13 +483,11 @@ html{scroll-behavior:smooth}
         </div>
         <div class="loc__body">
           <h3>EOS Gym</h3>
-          <p class="addr" data-i18n="locations.addr">Fitness &amp; Pilates<br>Bizerte Governorate, Tunisia</p>
+          <p class="addr">Fitness &amp; Pilates<br>Gouvernorat de Bizerte, Tunisie</p>
           <div class="loc__hours">
-            <div><span data-i18n="stats.hours">Daily Hours</span>8:00a – 10:00p</div>
+            <div><span>Horaires quotidiens</span>8:00a – 10:00p</div>
           </div>
-          <a class="loc__link" href="https://www.google.com/maps/place/Eos+gym+%7C+fitness+%26+pilates/@35.7609098,10.8309126,18z/data=!4m6!3m5!1s0x130213328e932abf:0x3764c48c05d7556c!8m2!3d35.7609098!4d10.8322001!16s%2Fg%2F11z22ls4df" target="_blank" rel="noopener" data-i18n="locations.directions">Get Directions
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
+          <a class="loc__link" href="https://www.google.com/maps/place/Eos+gym+%7C+fitness+%26+pilates/@35.7609098,10.8309126,18z/data=!4m6!3m5!1s0x130213328e932abf:0x3764c48c05d7556c!8m2!3d35.7609098!4d10.8322001!16s%2Fg%2F11z22ls4df" target="_blank" rel="noopener">Itinéraire</a>
           <div class="loc__socials">
             <a href="https://wa.me/21654088881" target="_blank" rel="noopener" aria-label="WhatsApp" class="soc soc--wa">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2 0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.5-.3z"/></svg>
@@ -525,9 +507,9 @@ html{scroll-behavior:smooth}
 
 <div id="membership" class="cta">
   <div class="barbell barbell--center" style="margin-bottom:22px;"><div class="plate small"></div><div class="plate"></div><div class="plate small"></div></div>
-  <h2 data-i18n="cta.title">Your first rep starts here</h2>
-  <p data-i18n="cta.text">Create a free account and set up your membership in under a minute — book classes, track workouts, and manage everything from the app.</p>
-  <a href="<?= url('signup') ?>" class="btn btn--gold" data-i18n="nav.join">Join Now</a>
+  <h2>Votre première répétition commence ici</h2>
+  <p>Créez un compte gratuit et configurez votre abonnement en moins d'une minute — réservez vos cours, suivez vos séances, et gérez tout depuis l'app.</p>
+  <a href="<?= url('signup') ?>" class="btn btn--gold">Rejoindre</a>
 </div>
 
 <footer>
@@ -537,29 +519,29 @@ html{scroll-behavior:smooth}
         <div class="foot__brand">
           <img src="<?= BASE ?>/assets/logo.svg" alt="EOS" height="25" style="display:block;">
         </div>
-        <p style="max-width:280px; color:var(--gray); font-size:14px; line-height:1.7;" data-i18n="foot.tagline">Strength, pilates, and group classes across three floors — built for people who actually train.</p>
+        <p style="max-width:280px; color:var(--gray); font-size:14px; line-height:1.7;">Musculation, pilates et cours collectifs sur trois étages — pensé pour ceux qui s'entraînent vraiment.</p>
       </div>
       <div class="foot__col">
-        <h4 data-i18n="foot.explore">Explore</h4>
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#programs" data-i18n="nav.programs">Programs</a>
-        <a href="#locations" data-i18n="nav.locations">Locations</a>
-        <a href="#membership" data-i18n="nav.membership">Membership</a>
+        <h4>Explorer</h4>
+        <a href="#about">À propos</a>
+        <a href="#programs">Programmes</a>
+        <a href="#locations">Salles</a>
+        <a href="#membership">Adhésion</a>
       </div>
       <div class="foot__col">
-        <h4 data-i18n="foot.account">Account</h4>
-        <a href="<?= url('login') ?>" data-i18n="nav.login">Log In</a>
-        <a href="<?= url('signup') ?>" data-i18n="nav.join">Join Now</a>
-        <a href="#" data-i18n="foot.schedule">Class Schedule</a>
+        <h4>Compte</h4>
+        <a href="<?= url('login') ?>">Connexion</a>
+        <a href="<?= url('signup') ?>">Rejoindre</a>
+        <a href="#">Planning des cours</a>
       </div>
       <div class="foot__col">
-        <h4 data-i18n="foot.contact">Contact</h4>
+        <h4>Contact</h4>
         <p>hello.eosfitness.examplee</p>
         <p>(555) 019-2280</p>
       </div>
     </div>
     <div class="foot__bottom">
-      <span data-i18n="foot.rights">© 2026 EOS Fitness &amp; Pilates. All rights reserved.</span>
+      <span>© 2026 EOS Fitness &amp; Pilates. Tous droits réservés.</span>
       <span>Monastir, Tunisia</span>
     </div>
   </div>
@@ -578,16 +560,6 @@ html{scroll-behavior:smooth}
 .team-card span{display:block;font-size:12px;opacity:.65;margin-top:2px}
 .team-card:nth-child(even):hover{border-color:var(--green-light)}
 </style>
-<script>
-(function(){
-var T=[].slice.call(document.querySelectorAll('[data-t]'));
-function ap(){var c=((document.getElementById('lang-code')||{}).textContent||'FR').trim().toLowerCase();T.forEach(function(e){try{var d=JSON.parse(e.getAttribute('data-t'));if(d[c])e.textContent=d[c]}catch(x){}})}
-var lc=document.getElementById('lang-code');
-if(lc)new MutationObserver(ap).observe(lc,{childList:true,characterData:true,subtree:true});
-try{if(!localStorage.getItem('eos_fr_default')){localStorage.setItem('eos_fr_default','1');var b=document.querySelector('#lang-menu [data-lang="fr"]');if(b)b.click()}}catch(x){}
-ap();
-})();
-</script>
 
 <script>
 /* navbar: transparent gradient over the video, solid once the page scrolls */

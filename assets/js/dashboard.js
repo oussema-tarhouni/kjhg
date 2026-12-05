@@ -34,6 +34,7 @@ class DashboardComponent {
         this.PAGE_SIZE = 12;
         this.favorites = new Set();
         this.selectedCategory = 'all';
+        this.selectedGroup = 'collectifs';
         this.categoryFiltersRendered = false;
         this.initTheme();
     }
@@ -590,7 +591,7 @@ class DashboardComponent {
         if (this.categoryFiltersRendered)
             return;
         this.categoryFiltersRendered = true;
-        const cats = DashboardComponent.CLASS_CATEGORIES;
+        const cats = DashboardComponent.CLASS_CATEGORIES.filter(c => c !== 'Pilates');
         el.innerHTML = ['all', ...cats].map(cat => `<div class="chip ${cat === this.selectedCategory ? 'active' : ''}" data-category="${cat}">${cat === 'all' ? 'All' : cat}</div>`).join('');
         el.querySelectorAll('.chip').forEach((chip) => {
             chip.addEventListener('click', () => {
@@ -629,7 +630,12 @@ class DashboardComponent {
         const grid = document.getElementById('scheduleClassGrid');
         if (!grid)
             return;
-        const classes = this.selectedCategory === 'all' ? allClasses : allClasses.filter((c) => c.category === this.selectedCategory);
+        const isPil = (c) => c.category === 'Pilates';
+        const catsEl = document.getElementById('categoryFilters');
+        if (catsEl)
+            catsEl.style.display = this.selectedGroup === 'pilates' ? 'none' : '';
+        const group = (allClasses || []).filter((c) => this.selectedGroup === 'pilates' ? isPil(c) : !isPil(c));
+        const classes = this.selectedCategory === 'all' ? group : group.filter((c) => c.category === this.selectedCategory);
         if (!classes.length) {
             grid.innerHTML = `<div class="class-card"><div class="class-info">No classes match this filter.</div></div>`;
             return;
@@ -1105,7 +1111,7 @@ class DashboardComponent {
         const pages = document.querySelectorAll('.page');
         const sbLinks = document.querySelectorAll('.sb-link');
         const eyebrowMap = {
-            'page-home': 'Good morning', 'page-schedule': 'Class schedule',
+            'page-home': 'Good morning', 'page-schedule': 'Class schedule', 'page-pilates': 'Class schedule',
             'page-plans': 'Membership', 'page-profile': 'Account',
             'page-editprofile': 'Account', 'page-payment': 'Account',
             'page-bookinghistory': 'Account', 'page-notifications': 'Account', 'page-help': 'Account',
@@ -1113,7 +1119,7 @@ class DashboardComponent {
             'page-trainers': 'Home', 'page-progress': 'Home', 'page-diet': 'Home', 'page-store': 'Home', 'page-store-search': 'page-store'
         };
         const nameMap = {
-            'page-home': 'Sarah Aziz', 'page-schedule': 'This Week',
+            'page-home': 'Sarah Aziz', 'page-schedule': 'Cours collectifs', 'page-pilates': 'Cours pilates',
             'page-plans': 'Choose Your Plan', 'page-profile': 'Profile & Settings',
             'page-editprofile': 'Edit Profile', 'page-payment': 'Payment Methods',
             'page-bookinghistory': 'Booking History', 'page-notifications': 'Notifications', 'page-help': 'Help & Support',
@@ -1123,8 +1129,19 @@ class DashboardComponent {
         window.goTo = function (target) {
             document.getElementById('mtMorePanel')?.classList.remove('show');
             document.querySelector('.mt-center')?.classList.remove('open');
+            const isPilates = target === 'page-pilates';
             pages.forEach(p => p.classList.remove('active'));
-            document.getElementById(target).classList.add('active');
+            document.getElementById(isPilates ? 'page-schedule' : target).classList.add('active');
+            if (isPilates || target === 'page-schedule') {
+                self.selectedGroup = isPilates ? 'pilates' : 'collectifs';
+                self.selectedCategory = 'all';
+                document.querySelectorAll('#categoryFilters .chip').forEach(c => c.classList.toggle('active', c.dataset.category === 'all'));
+                const st = document.getElementById('schedTitle');
+                if (st)
+                    st.textContent = isPilates ? 'COURS PILATES' : 'COURS COLLECTIFS';
+                if (self.lastScheduleClasses)
+                    self.renderScheduleGrid(self.lastScheduleClasses);
+            }
             sbLinks.forEach(l => l.classList.toggle('active', l.dataset.target === target));
             document.querySelectorAll('.mt-item').forEach(m => m.classList.toggle('active', m.dataset.arg === target));
             document.getElementById('tbEyebrow').textContent = eyebrowMap[target] || '';
