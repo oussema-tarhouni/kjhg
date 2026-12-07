@@ -21,6 +21,7 @@ class DashboardComponent {
         this.myBookedClassIds = new Set();
         this.selectedScheduleDate = new Date();
         this.lastScheduleClasses = [];
+        this.lastPilatesClasses = [];
         this.pendingBookBtn = null;
         this.pendingBookClass = null;
         this.products = [];
@@ -34,7 +35,6 @@ class DashboardComponent {
         this.PAGE_SIZE = 12;
         this.favorites = new Set();
         this.selectedCategory = 'all';
-        this.selectedGroup = 'collectifs';
         this.categoryFiltersRendered = false;
         this.initTheme();
     }
@@ -579,6 +579,58 @@ class DashboardComponent {
         });
         await this.loadScheduleForSelectedDate();
     }
+    async renderPilatesPills() {
+        const pillsEl = document.getElementById('pilatesDayPills');
+        if (!pillsEl)
+            return;
+        const self = this;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const monday = new Date(today);
+        monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+        const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const sel = (this.selectedScheduleDate || today).toDateString();
+        pillsEl.innerHTML = names.map((name, i) => {
+            const d = new Date(monday);
+            d.setDate(monday.getDate() + i);
+            const selected = d.toDateString() === sel ? ' selected' : '';
+            const disabled = d < today ? ' disabled' : '';
+            return `<div class="day-pill${selected}${disabled}" data-date="${d.toISOString()}"><div class="dname">${name}</div><div class="dnum">${d.getDate()}</div></div>`;
+        }).join('');
+        pillsEl.querySelectorAll('.day-pill').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                if (pill.classList.contains('disabled'))
+                    return;
+                pillsEl.querySelectorAll('.day-pill').forEach((p) => p.classList.remove('selected'));
+                pill.classList.add('selected');
+                self.selectedScheduleDate = new Date(pill.dataset.date);
+                self.loadPilatesForSelectedDate();
+            });
+        });
+        await this.loadPilatesForSelectedDate();
+    }
+    async loadPilatesForSelectedDate() {
+        const grid = document.getElementById('pilatesClassGrid');
+        if (!grid)
+            return;
+        try {
+            const start = new Date(this.selectedScheduleDate);
+            start.setHours(0, 0, 0, 0);
+            const end = new Date(this.selectedScheduleDate);
+            end.setHours(23, 59, 59, 999);
+            const [classes, bookings] = await Promise.all([
+                this.classesApi.listClasses(start, end),
+                this.classesApi.myBookings(),
+            ]);
+            this.myBookedClassIds = new Set(bookings.filter((b) => b.status === 'booked').map((b) => b.class_id));
+            this.lastPilatesClasses = classes.filter((c) => (c.category || '').toLowerCase() === 'pilates');
+            this.renderScheduleGrid(this.lastPilatesClasses, 'pilatesClassGrid', true);
+        }
+        catch (err) {
+            console.error('Erreur chargement pilates:', err);
+            grid.innerHTML = `<div class="class-card"><div class="class-info">Erreur de chargement.</div></div>`;
+        }
+    }
     static { this.CLASS_CATEGORIES = [
         'Pilates', 'Dance Orientale', 'Zumba', 'Dance Tunisienne', 'Body Attack',
         'Body Combat', 'Body Balance', 'Step', 'Lia', 'Yoga', 'Cardio Mix', 'CAF',
@@ -591,7 +643,7 @@ class DashboardComponent {
         if (this.categoryFiltersRendered)
             return;
         this.categoryFiltersRendered = true;
-        const cats = DashboardComponent.CLASS_CATEGORIES.filter(c => c !== 'Pilates');
+        const cats = DashboardComponent.CLASS_CATEGORIES;
         el.innerHTML = ['all', ...cats].map(cat => `<div class="chip ${cat === this.selectedCategory ? 'active' : ''}" data-category="${cat}">${cat === 'all' ? 'All' : cat}</div>`).join('');
         el.querySelectorAll('.chip').forEach((chip) => {
             chip.addEventListener('click', () => {
@@ -626,16 +678,11 @@ class DashboardComponent {
             grid.innerHTML = `<div class="class-card"><div class="class-info">Erreur de chargement.</div></div>`;
         }
     }
-    renderScheduleGrid(allClasses) {
-        const grid = document.getElementById('scheduleClassGrid');
+    renderScheduleGrid(allClasses, gridId = 'scheduleClassGrid', fixed = false) {
+        const grid = document.getElementById(gridId);
         if (!grid)
             return;
-        const isPil = (c) => c.category === 'Pilates';
-        const catsEl = document.getElementById('categoryFilters');
-        if (catsEl)
-            catsEl.style.display = this.selectedGroup === 'pilates' ? 'none' : '';
-        const group = (allClasses || []).filter((c) => this.selectedGroup === 'pilates' ? isPil(c) : !isPil(c));
-        const classes = this.selectedCategory === 'all' ? group : group.filter((c) => c.category === this.selectedCategory);
+        const classes = (fixed || this.selectedCategory === 'all') ? allClasses : allClasses.filter((c) => c.category === this.selectedCategory);
         if (!classes.length) {
             grid.innerHTML = `<div class="class-card"><div class="class-info">No classes match this filter.</div></div>`;
             return;
@@ -670,7 +717,7 @@ class DashboardComponent {
             btn.addEventListener('click', () => {
                 if (btn.disabled)
                     return;
-                const c = this.lastScheduleClasses.find((x) => x.id === Number(btn.dataset['classId']));
+                const c = [...this.lastScheduleClasses, ...(this.lastPilatesClasses || [])].find((x) => x.id === Number(btn.dataset['classId']));
                 if (c)
                     this.openBookModal(btn, c);
             });
@@ -750,6 +797,7 @@ class DashboardComponent {
                 statusEl.textContent = 'Spot confirmed ✓';
             }
             await this.loadScheduleForSelectedDate();
+            await this.loadPilatesForSelectedDate();
             await this.loadTodaysClasses();
             await this.loadMembershipAndTodaysClasses();
             setTimeout(() => this.closeBookModal(), 900);
@@ -775,6 +823,7 @@ class DashboardComponent {
                 await this.classesApi.book(classId);
             }
             await this.loadScheduleForSelectedDate();
+            await this.loadPilatesForSelectedDate();
             await this.loadTodaysClasses();
             await this.loadMembershipAndTodaysClasses();
         }
@@ -1119,7 +1168,7 @@ class DashboardComponent {
             'page-trainers': 'Home', 'page-progress': 'Home', 'page-diet': 'Home', 'page-store': 'Home', 'page-store-search': 'page-store'
         };
         const nameMap = {
-            'page-home': 'Sarah Aziz', 'page-schedule': 'Cours collectifs', 'page-pilates': 'Cours pilates',
+            'page-home': 'Sarah Aziz', 'page-schedule': 'This Week', 'page-pilates': 'Cours pilates',
             'page-plans': 'Choose Your Plan', 'page-profile': 'Profile & Settings',
             'page-editprofile': 'Edit Profile', 'page-payment': 'Payment Methods',
             'page-bookinghistory': 'Booking History', 'page-notifications': 'Notifications', 'page-help': 'Help & Support',
@@ -1129,23 +1178,14 @@ class DashboardComponent {
         window.goTo = function (target) {
             document.getElementById('mtMorePanel')?.classList.remove('show');
             document.querySelector('.mt-center')?.classList.remove('open');
-            const isPilates = target === 'page-pilates';
             pages.forEach(p => p.classList.remove('active'));
-            document.getElementById(isPilates ? 'page-schedule' : target).classList.add('active');
-            if (isPilates || target === 'page-schedule') {
-                self.selectedGroup = isPilates ? 'pilates' : 'collectifs';
-                self.selectedCategory = 'all';
-                document.querySelectorAll('#categoryFilters .chip').forEach(c => c.classList.toggle('active', c.dataset.category === 'all'));
-                const st = document.getElementById('schedTitle');
-                if (st)
-                    st.textContent = isPilates ? 'COURS PILATES' : 'COURS COLLECTIFS';
-                if (self.lastScheduleClasses)
-                    self.renderScheduleGrid(self.lastScheduleClasses);
-            }
+            document.getElementById(target).classList.add('active');
             sbLinks.forEach(l => l.classList.toggle('active', l.dataset.target === target));
             document.querySelectorAll('.mt-item').forEach(m => m.classList.toggle('active', m.dataset.arg === target));
             document.getElementById('tbEyebrow').textContent = eyebrowMap[target] || '';
             document.getElementById('tbName').textContent = (target === 'page-home' && self.realUserName) ? self.realUserName : (nameMap[target] || '');
+            if (target === 'page-pilates')
+                self.renderPilatesPills();
             if (target === 'page-progress')
                 renderProgressPage();
             if (target === 'page-diet')

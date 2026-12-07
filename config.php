@@ -5,8 +5,12 @@ define('BASE', rtrim(getenv('EOS_BASE') ?: '', '/'));                           
 define('APP_NAME', 'EOS Gym');
 define('DEFAULT_CATEGORIES', ['Pilates','Dance Orientale','Zumba','Dance Tunisienne','Body Attack','Body Combat','Body Balance','Step','Lia','Yoga','Cardio Mix','CAF','Abdo','Circuit Training','Zumba Kids','Cross Fit Kids','EMOM','TRX']);
 
-// ---- MySQL (XAMPP defaults) ----
-define('DB_HOST', '127.0.0.1'); define('DB_PORT', 3306); define('DB_NAME', 'eos'); define('DB_USER', 'root'); define('DB_PASS', '');
+// ---- MySQL ----
+// Online: put your hosting database login in config.db.php (same folder). It overrides the XAMPP defaults below
+// and is not touched when you upload a new config.php.
+if (is_file(__DIR__ . '/config.db.php')) require __DIR__ . '/config.db.php';
+defined('DB_HOST') || define('DB_HOST', '127.0.0.1'); defined('DB_PORT') || define('DB_PORT', 3306); defined('DB_NAME') || define('DB_NAME', 'eos');
+defined('DB_USER') || define('DB_USER', 'root'); defined('DB_PASS') || define('DB_PASS', '');
 define('AUTO_APPROVE', true); // true: new members are approved right after choosing a plan (no admin panel yet)
 
 // ---- Email (verification code + password reset). Leave SMTP_USER empty to only log codes to otp_log.txt ----

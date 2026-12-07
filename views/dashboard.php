@@ -395,6 +395,14 @@
         </div>
       </div>
 
+      <div class="page" id="page-pilates">
+        <div class="section-title">COURS PILATES</div>
+        <div class="day-pills" id="pilatesDayPills"></div>
+        <div class="class-grid" id="pilatesClassGrid">
+          <div class="class-card"><div class="class-info">Loading…</div></div>
+        </div>
+      </div>
+
       <div class="page" id="page-plans">
         <div class="section-title">CHOOSE YOUR PLAN</div>
 

@@ -40,9 +40,9 @@
 <meta name="twitter:image" content="<?= $root ?>assets/og-image.jpg">
 
 <meta name="theme-color" content="#0e0d0a">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/landing/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/landing/icon-512.png">
+<link rel="apple-touch-icon" href="assets/landing/apple-touch-icon.png">
 
 <script type="application/ld+json">
 {
@@ -53,8 +53,8 @@
   "alternateName": ["EOS Gym", "EOS Fitness"],
   "description": "Salle de sport à Monastir sur deux étages : plateau de musculation, studio de Pilates sur machines (Reformer, Cadillac, Barrel, Wunda chair) et salle de cours collectifs.",
   "url": "<?= $root ?>",
-  "image": ["<?= $root ?>assets/og-image.jpg", "<?= $root ?>assets/about.jpg"],
-  "logo": "<?= $root ?>assets/icon-512.png",
+  "image": ["<?= $root ?>assets/og-image.jpg", "<?= $root ?>assets/gym/eos.png"],
+  "logo": "<?= $root ?>assets/landing/icon-512.png",
   "telephone": "+21654088881",
   "foundingDate": "2026-03-28",
   "address": {
@@ -80,7 +80,7 @@
 }
 </script>
 
-<link rel="preload" as="image" href="assets/logo.jpg">
+<link rel="preload" as="image" href="assets/landing/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -89,19 +89,19 @@
 /* New EOS landing design, scoped to .page-root */
 .page-root{--bg:#0e0d0a;--bg2:#171510;--bg3:#1f1c15;--line:rgba(245,238,220,.14);--white:#f6f1e4;--gray:#cfc8b6;--gold:#dcaa43;--gold-light:#f0cf85;--green-light:#dcaa43;
 --display:'Bricolage Grotesque','Arial Black',sans-serif;--body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
-margin:0;background:var(--bg);color:var(--white);font:400 16px/1.65 var(--body);overflow-x:clip}
+margin:0;background:var(--bg);color:var(--white);font:400 15px/1.65 var(--body);overflow-x:clip}
 html{scroll-behavior:smooth}
 .page-root *{box-sizing:border-box}
 .page-root img,.page-root video{max-width:100%}
 .page-root svg{width:1.2em;height:1.2em;flex:none}
 .page-root a{color:inherit}
 .page-root h1,.page-root h2,.page-root h3,.page-root h4{font-family:var(--display);color:var(--white);line-height:1.08;margin:0 0 .5em;letter-spacing:-.02em}
-.page-root h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800}
-.page-root h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800}
-.page-root h3{font-size:1.25rem;font-weight:600}
+.page-root h1{font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;line-height:1.12}
+.page-root h2{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:800}
+.page-root h3{font-size:1.1rem;font-weight:600}
 .page-root p{margin:0 0 1em;color:var(--gray);max-width:62ch}
 .page-root .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.page-root section{padding:88px 0}
+.page-root section{padding:72px 0}
 .page-root .eyebrow{display:inline-block;padding:6px 14px;margin-bottom:16px;border:1px solid rgba(220,170,67,.4);border-radius:999px;background:rgba(220,170,67,.1);color:var(--gold-light);font-weight:600;font-size:.85rem;line-height:1.3}
 .page-root .section-head{text-align:center;margin-bottom:48px}
 .page-root .section-head p{margin-inline:auto}
@@ -113,13 +113,15 @@ html{scroll-behavior:smooth}
 .page-root /* navbar: gradient that blends into the video,.page-root solid after scrolling */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;border:0!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(14,13,10,.7),rgba(14,13,10,0));transition:background .3s}
 .page-root .nav.is-solid{background:rgba(14,13,10,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)!important}
-.page-root .nav__row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-.page-root .nav__brand{flex:none;text-decoration:none;font:800 1.5rem var(--display);color:var(--gold)}
+.page-root .nav .wrap{max-width:1280px}
+.page-root .nav__row{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.page-root .nav__brand{flex:none;white-space:nowrap;text-decoration:none;font:800 1.5rem var(--display);color:var(--gold)}
 .page-root .nav__brand img{width:auto;height:25px;max-width:none;display:block}
-.page-root .nav__links{display:flex;gap:28px}
-.page-root .nav__links a{text-decoration:none;color:var(--white);opacity:.85;font-weight:600}
+.page-root .nav__links{display:flex;gap:22px;flex-wrap:nowrap}
+.page-root .nav__links a{text-decoration:none;color:var(--white);opacity:.85;font-weight:600;font-size:.9rem;white-space:nowrap}
 .page-root .nav__links a:hover{opacity:1;color:var(--gold-light)}
-.page-root .nav__actions{display:flex;align-items:center;gap:10px}
+.page-root .nav__actions{display:flex;align-items:center;gap:8px;flex:none}
+.page-root .nav__actions .btn{padding:9px 18px;font-size:.88rem}
 .page-root .nav__burger{display:none;background:none;border:0;color:var(--white);cursor:pointer}
 .page-root .nav__burger-icon span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0}
 .page-root #mobile-menu{background:rgba(14,13,10,.96)}
@@ -139,9 +141,9 @@ html{scroll-behavior:smooth}
 .page-root .hero__content{position:relative;z-index:1}
 .page-root .hero__eyebrow{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:18px}
 .page-root .hero__eyebrow .eyebrow{margin:0}
-.page-root .hero h1{margin-inline:auto;max-width:18ch}
+.page-root .hero h1{margin-inline:auto;max-width:24ch}
 .page-root .hero h1 span{color:var(--gold-light);-webkit-text-fill-color:initial;background:none}
-.page-root .lead{font-size:1.2rem;margin-inline:auto;max-width:56ch;color:var(--white);opacity:.9}
+.page-root .lead{font-size:1rem;margin-inline:auto;max-width:60ch;color:var(--white);opacity:.9}
 .page-root .hero__ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
 .page-root .hero__scroll{position:absolute;bottom:22px;left:0;right:0;text-align:center;z-index:1;color:var(--gray);font-size:.8rem}
 .page-root .barbell{display:flex;align-items:center;gap:3px}
@@ -154,7 +156,7 @@ html{scroll-behavior:smooth}
 .page-root .stat{text-align:center;padding:8px 20px}
 .page-root .stat::before,.page-root .stat::after{content:none!important}
 .page-root .stat+.stat{border-inline-start:1px solid var(--line)}
-.page-root .stat__num{font:800 clamp(2rem,4vw,2.8rem)/1.1 var(--display);color:var(--gold)!important}
+.page-root .stat__num{font:800 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);color:var(--gold)!important}
 .page-root .stat__label{color:var(--gray);margin-top:4px}
 @media (max-width:640px){.page-root .stats__row{grid-template-columns:1fr}
 .page-root .stat+.stat{border-inline-start:0;border-top:1px solid var(--line);margin-top:14px;padding-top:22px}}
@@ -238,6 +240,7 @@ html{scroll-behavior:smooth}
 .page-root .foot__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--gray);font-size:.9rem}
 @media (max-width:900px){.page-root .foot__grid{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.page-root .about__grid{grid-template-columns:1fr;gap:36px}}
+@media (max-width:980px){.page-root .nav__links{display:none}.page-root .nav__burger{display:block}.page-root .nav__actions .btn--ghost{display:none}}
 @media (max-width:760px){.page-root .nav__links{display:none}
 .page-root .nav__burger{display:block}
 .page-root .nav__actions .btn--ghost{display:none}
@@ -285,7 +288,7 @@ html{scroll-behavior:smooth}
 <nav class="nav" id="nav">
   <div class="wrap nav__row">
     <a class="nav__brand" href="#top">
-      <img src="assets/logo.jpg" alt="EOS Gym Fitness &amp; Pilates Monastir" height="25" style="display:block;" class="x">
+      <img src="assets/logo.svg" onerror="this.onerror=null;this.src='assets/landing/logo.jpg'" alt="EOS Gym Fitness &amp; Pilates Monastir" height="25" style="display:block;" class="x">
     </a>
     <div class="nav__links">
       <a href="#about" data-i18n="nav.about">À propos</a>
@@ -359,7 +362,7 @@ html{scroll-behavior:smooth}
 <section class="about" id="about">
   <div class="wrap about__grid">
     <div class="about__media">
-      <img loading="lazy" src="assets/about.jpg" alt="Coach accompagnant un membre en musculation chez EOS Gym, Monastir" class="x">
+      <img loading="lazy" src="assets/gym/eos.png" alt="Coach accompagnant un membre en musculation chez EOS Gym, Monastir" class="x">
       <div class="about__badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"></path></svg>
         <div><b><br>fondée le 28mars 2026</b><span><br></span></div>
@@ -367,7 +370,7 @@ html{scroll-behavior:smooth}
     </div>
     <div class="about__text">
       <div class="eyebrow" data-i18n="about.eyebrow">À propos de nous</div>
-      <h2 class="display" style="font-size:clamp(30px,4vw,44px); margin-top:12px;">Une salle de sport fondée par une femme passionnée, conçue pour tous ceux qui souhaitent se dépasser, progresser et atteindre leurs objectifs dans un environnement motivant et convivial.</h2>
+      <h2 class="display" style="font-size:clamp(20px,2.4vw,28px); margin-top:12px;">Une salle de sport fondée par une femme passionnée, conçue pour tous ceux qui souhaitent se dépasser, progresser et atteindre leurs objectifs dans un environnement motivant et convivial.</h2>
       <p>Notre histoire<div>Fondée le 28 mars 2026, EOS est née d'une passion pour le sport et d'une vision : créer un espace moderne, convivial et accessible à tous.</div><div><br></div><div>Répartie sur deux étages, EOS réunit un espace complet de musculation, un studio de Pilates sur machines et une salle dédiée aux cours collectifs variés.</div><div><br></div><div>Bien plus qu'une salle de sport, EOS est un lieu de partage, de motivation et de progression, où chaque membre bénéficie d'un accueil chaleureux et d'un accompagnement personnalisé.</div><div><br></div><div>Chez EOS, chaque objectif compte et chaque progrès mérite d'être célébré.</div></p>
       <p><br></p>
       <div class="about__pillars">
@@ -389,19 +392,19 @@ html{scroll-behavior:smooth}
 
   <div class="wrap" style="margin-top:64px; margin-bottom:12px;">
     <div class="eyebrow" data-i18n="team.eyebrow">Rencontrez l'équipe</div>
-    <h2 class="display" style="font-size:clamp(24px,3vw,32px); margin-top:12px;">&nbsp;coachs</h2>
+    <h2 class="display" style="font-size:clamp(20px,2.2vw,26px); margin-top:12px;">&nbsp;coachs</h2>
   </div>
   <div class="about__team">
     <div class="team__grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,200px));justify-content:center;gap:24px;">
-      <div class="team-card"><img loading="lazy" src="assets/team/ameni.jpg" alt="Ameni, coach à EOS Gym Monastir" class="x"><b>Ameni</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/ameur.jpg" alt="Ameur, coach à EOS Gym Monastir" class="x"><b>Ameur</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/ameni.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/ameni.jpg'" alt="Ameni, coach à EOS Gym Monastir" class="x"><b>Ameni</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/ameur.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/ameur.jpg'" alt="Ameur, coach à EOS Gym Monastir" class="x"><b>Ameur</b><span data-i18n="team.coach">Coach</span></div>
       <div class="team-card"><img loading="lazy" src="assets/team/Mouhamed.jpeg" alt="Mouhamed" class="x"><b>Salem</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/fedi.jpg" alt="Fedi, coach à EOS Gym Monastir" class="x"><b>Fedi</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/selim.jpg" alt="Selim, coach à EOS Gym Monastir" class="x"><b>Selim</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/rami.jpg" alt="Rami, coach à EOS Gym Monastir" class="x"><b>Rami</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/sourour.jpg" alt="Sourour, coach à EOS Gym Monastir" class="x"><b>mouhamed</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/ranim.jpg" alt="Ranim, coach à EOS Gym Monastir" class="x"><b>Ranim</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/samia.jpg" alt="Samia, coach à EOS Gym Monastir" class="x"><b>Samia</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/fedi.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/fedi.jpg'" alt="Fedi, coach à EOS Gym Monastir" class="x"><b>Fedi</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/selim.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/selim.jpg'" alt="Selim, coach à EOS Gym Monastir" class="x"><b>Selim</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/rami.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/rami.jpg'" alt="Rami, coach à EOS Gym Monastir" class="x"><b>Rami</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/sourour.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/sourour.jpg'" alt="Sourour, coach à EOS Gym Monastir" class="x"><b>mouhamed</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/ranim.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/ranim.jpg'" alt="Ranim, coach à EOS Gym Monastir" class="x"><b>Ranim</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/samia.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/samia.jpg'" alt="Samia, coach à EOS Gym Monastir" class="x"><b>Samia</b><span data-i18n="team.coach">Coach</span></div>
     </div>
   </div>
 </section>
@@ -415,7 +418,7 @@ html{scroll-behavior:smooth}
     </div>
     <div class="programs__grid">
       <div class="card">
-        <div class="card__media"><img loading="lazy" src="assets/gym/strength.jpg" alt="Plateau de musculation avec poids libres, salle de sport à Monastir" class="x"></div>
+        <div class="card__media"><img loading="lazy" src="assets/gym/gym.jpg" alt="Plateau de musculation avec poids libres, salle de sport à Monastir" class="x"></div>
         <div class="card__body">
           <div class="card__tag">plateau de Musculation&nbsp;</div>
           <h3>&nbsp;Renforcement musculaire et conditionnement physique</h3>
@@ -423,7 +426,7 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="card">
-        <div class="card__media"><img loading="lazy" src="assets/gym/reformer.jpg" alt="Cours de Pilates Reformer à Monastir" class="x"></div>
+        <div class="card__media"><img loading="lazy" src="assets/gym/pilate.jpg" alt="Cours de Pilates Reformer à Monastir" class="x"></div>
         <div class="card__body">
           <div class="card__tag">studio de Pilates&nbsp;</div>
           <h3>Pilates machines ( Reformer, Cadillac, Barrel, Wunda chair&nbsp;</h3>
@@ -431,7 +434,7 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="card">
-        <div class="card__media"><img loading="lazy" src="assets/gym/group.jpg" alt="Cours collectif de fitness chez EOS Gym Monastir" class="x"></div>
+        <div class="card__media"><img loading="lazy" src="assets/gym/cours_collectfis.jpg" alt="Cours collectif de fitness chez EOS Gym Monastir" class="x"></div>
         <div class="card__body">
           <div class="card__tag">espace de Cours collectifs</div>
           <h3><br></h3>
@@ -446,7 +449,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow" data-i18n="plans.eyebrow">Abonnements</div>
-      <h2>&nbsp;<span style="font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -0.02em;">Nos tarifs</span><div><div><br></div></div></h2>
+      <h2>&nbsp;<span style="font-size: clamp(1.5rem, 2.8vw, 2.1rem); letter-spacing: -0.02em;">Nos tarifs</span><div><div><br></div></div></h2>
       <p>Découvrez nos différentes formules d'abonnement, pensées pour s'adapter à vos besoins, à vos objectifs et à votre rythme. Chez EOS, investissez dans votre bien-être et votre progression.</p>
     </div>
     <div class="plans__tabs">
@@ -570,7 +573,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow" data-i18n="locations.eyebrow">Localisation</div>
-      <h2><div><span style="font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -0.02em;">Retrouvez-nous facilement .</span></div><div><br></div><div><br></div><div><br></div></h2>
+      <h2><div><span style="font-size: clamp(1.5rem, 2.8vw, 2.1rem); letter-spacing: -0.02em;">Retrouvez-nous facilement .</span></div><div><br></div><div><br></div><div><br></div></h2>
       <p><br></p>
     </div>
     <div class="loc__grid" style="grid-template-columns:1fr; max-width:840px; margin:0 auto;">
@@ -617,7 +620,7 @@ html{scroll-behavior:smooth}
     <div class="foot__grid">
       <div>
         <div class="foot__brand">
-          <img src="assets/logo.jpg" alt="EOS Gym Fitness &amp; Pilates Monastir" height="25" style="display:block;" class="x">
+          <img src="assets/logo.svg" onerror="this.onerror=null;this.src='assets/landing/logo.jpg'" alt="EOS Gym Fitness &amp; Pilates Monastir" height="25" style="display:block;" class="x">
         </div>
         <p style="max-width:280px; color:var(--gray); font-size:14px; line-height:1.7;">Musculation, Pilates machines et cours collectifs&nbsp;</p>
       </div>

@@ -5,3 +5,43 @@ Stack trace:
 #2 C:\xampp\htdocs\api\proxy.php(10): api_request('POST', 'auth/register', Array, Array)
 #3 C:\xampp\htdocs\index.php(7): require('C:\\xampp\\htdocs...')
 #4 {main}
+[2026-11-19T21:32:47+01:00] PDOException: SQLSTATE[HY000] [2002] Connection refused in /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php:5
+Stack trace:
+#0 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(5): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(6): db()
+#2 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(9): q('CREATE TABLE IF...')
+#3 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(45): throttled('e:oussematarhou...', 'i:197.244.111.2...')
+#4 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(25): api_route('POST', 'auth/login', Array, Array)
+#5 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/api/proxy.php(10): api_request('POST', 'auth/login', Array, Array)
+#6 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/index.php(7): require('/home/vol6_6/in...')
+#7 {main}
+[2026-11-19T21:39:02+01:00] PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php:5
+Stack trace:
+#0 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(5): PDO->__construct('mysql:host=loca...', 'if0_43449402', Object(SensitiveParameterValue), Array)
+#1 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(6): db()
+#2 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(9): q('CREATE TABLE IF...')
+#3 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(45): throttled('e:oussematarhou...', 'i:197.244.111.2...')
+#4 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(25): api_route('POST', 'auth/login', Array, Array)
+#5 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/api/proxy.php(10): api_request('POST', 'auth/login', Array, Array)
+#6 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/index.php(7): require('/home/vol6_6/in...')
+#7 {main}
+[2026-11-19T21:43:15+01:00] PDOException: SQLSTATE[HY000] [2002] Connection refused in /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php:5
+Stack trace:
+#0 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(5): PDO->__construct('mysql:host=127....', 'if0_43449402', Object(SensitiveParameterValue), Array)
+#1 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(6): db()
+#2 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(9): q('CREATE TABLE IF...')
+#3 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(45): throttled('e:oussematarhou...', 'i:197.244.111.2...')
+#4 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(25): api_route('POST', 'auth/login', Array, Array)
+#5 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/api/proxy.php(10): api_request('POST', 'auth/login', Array, Array)
+#6 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/index.php(7): require('/home/vol6_6/in...')
+#7 {main}
+[2026-11-19T21:46:20+01:00] PDOException: SQLSTATE[HY000] [1045] Access denied for user 'if0_43449402'@'192.168.0.221' (using password: YES) in /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php:5
+Stack trace:
+#0 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(5): PDO->__construct('mysql:host=sql3...', 'if0_43449402', Object(SensitiveParameterValue), Array)
+#1 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(6): db()
+#2 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(9): q('CREATE TABLE IF...')
+#3 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(45): throttled('e:oussematarhou...', 'i:197.244.111.2...')
+#4 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/lib/local_api.php(25): api_route('POST', 'auth/login', Array, Array)
+#5 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/api/proxy.php(10): api_request('POST', 'auth/login', Array, Array)
+#6 /home/vol6_6/infinityfree.com/if0_43449402/eosgym.tech/htdocs/index.php(7): require('/home/vol6_6/in...')
+#7 {main}
